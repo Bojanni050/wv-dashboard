@@ -324,6 +324,11 @@ const LEGACY_LAST_DATE = '2026-09-14';
 const GF_LAST_DATE = '2026-11-03';
 const FLUENT_SWITCH_DATE = '2026-11-04';
 const FLUENT_OFFERTE_EVENT = 'generate_lead';
+// Sinds de tagwissel (GTM-versie 28) stuurt tag "GA4 - ff_form_success (Fluent
+// Forms #3)" ff_form_success; een GA4-regel maakt daar ff_form_submit van. We
+// tellen alle drie. Het dashboard telt unieke sessies, dus een sessie met
+// meerdere van deze events telt maar één keer.
+const FLUENT_OFFERTE_EVENTS = [FLUENT_OFFERTE_EVENT, 'ff_form_submit', 'ff_form_success'];
 
 function offerteEventParts(dateRange) {
   const parts = [];
@@ -334,7 +339,7 @@ function offerteEventParts(dateRange) {
   };
   add([LEGACY_OFFERTE_EVENT], '0000-00-00', LEGACY_LAST_DATE);
   add([OFFERTE_EVENT], OFFERTE_EVENT_SWITCH_DATE, GF_LAST_DATE);
-  add([FLUENT_OFFERTE_EVENT], FLUENT_SWITCH_DATE, '9999-12-31');
+  add(FLUENT_OFFERTE_EVENTS, FLUENT_SWITCH_DATE, '9999-12-31');
   return parts;
 }
 
@@ -359,6 +364,15 @@ const MANUAL_OFFERTES = [
     pagePath: '/artiesten-entertainment/',
     sessionDefaultChannelGroup: 'Unassigned',
     note: 'Fluent Forms-inzending 14 nov 17:50; bezoeker gaf geen toestemming voor analytics, dus geen GA4-event en geen bron bekend.',
+  },
+  {
+    date: '2026-11-27',
+    hour: 11,
+    pagePath: '/winteractie/',
+    sessionDefaultChannelGroup: 'Paid Search',
+    sessionCampaignName: 'Winteractie Bruiloft DJ 2027',
+    sessionSource: 'google',
+    note: 'Fluent Forms-inzending 27 nov 11:49 via Google Ads (gclid, campagne-id 24337488185); ook als conversie bij Google Ads geregistreerd, maar generate_lead kwam niet in GA4 aan.',
   },
 ];
 
