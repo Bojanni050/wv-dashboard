@@ -360,6 +360,15 @@ const MANUAL_OFFERTES = [
     sessionDefaultChannelGroup: 'Unassigned',
     note: 'Fluent Forms-inzending 14 nov 17:50; bezoeker gaf geen toestemming voor analytics, dus geen GA4-event en geen bron bekend.',
   },
+  {
+    date: '2026-11-27',
+    hour: 11,
+    pagePath: '/winteractie/',
+    sessionDefaultChannelGroup: 'Paid Search',
+    sessionCampaignName: 'Winteractie Bruiloft DJ 2027',
+    sessionSource: 'google',
+    note: 'Fluent Forms-inzending 27 nov 11:49 via Google Ads (gclid, campagne-id 24337488185); ook als conversie bij Google Ads geregistreerd, maar generate_lead kwam niet in GA4 aan.',
+  },
 ];
 
 // Does a manual entry satisfy the extra GA4 filters of a query? Only plain
